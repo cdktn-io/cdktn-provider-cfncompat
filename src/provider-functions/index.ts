@@ -181,6 +181,24 @@ export class CfncompatProviderFunctions {
   }
 
   /**
+  * Returns `true` when the argument is **exactly one** well-formed [`{{resolve:...}}`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html) CloudFormation dynamic reference, and `false` otherwise -- including for a string that merely contains one, or contains several.
+  * 
+  * It accepts exactly what `provider::cfncompat::parse_dynamic_reference` accepts, but never fails, so a configuration that receives a plan-time string which *may or may not* be a dynamic reference can branch on it before parsing:
+  * 
+  * ```terraform
+  * locals {
+  *   is_ref = provider::cfncompat::is_dynamic_reference(var.image)
+  *   parsed = local.is_ref ? provider::cfncompat::parse_dynamic_reference(var.image) : null
+  * }
+  * ```
+  * @param {string} reference - The string to test.
+  * @returns {boolean | IResolvable}
+  */
+  public isDynamicReference(reference: string): cdktn.IResolvable {
+    return cdktn.TerraformProviderFunction.invoke(this.providerLocalName, "is_dynamic_reference", [reference]);
+  }
+
+  /**
   * Appends a set of values into a single value, separated by the specified `delimiter`. If `delimiter` is the empty string, the values are concatenated with no delimiter.
   * 
   * Matches the semantics of CloudFormation's [`Fn::Join`](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-join.html) intrinsic function.
@@ -205,6 +223,45 @@ export class CfncompatProviderFunctions {
   */
   public lengthOf(value: any): number {
     return cdktn.Token.asNumber(cdktn.TerraformProviderFunction.invoke(this.providerLocalName, "length", [value]));
+  }
+
+  /**
+  * Parses a single [`{{resolve:...}}`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html) CloudFormation dynamic reference into its parts, so they can be wired into the matching `cfncompat_ssm_parameter_value`, `cfncompat_ssm_secure_parameter_value` or `cfncompat_secretsmanager_secret_value` data source. It is purely syntactic and resolves nothing.
+  * 
+  * **This function is for references whose text is not known at synthesis time.** A synthesis backend translating aws-cdk-lib constructs sees dynamic references as structured tokens (`SecretValue.ssmSecure(name, version)`, `valueForStringParameter(scope, name)`), already split into service and key parts, and wires those parts straight onto data source arguments -- no function involved. The function earns its place only where the string's shape cannot be known in TypeScript: a whole-string token whose value arrives at plan or apply time (a deploy-time variable, another resource's attribute, a `CfnParameter` supplied at deploy time), or an escape hatch such as `CfnResource.addPropertyOverride` or a `cfn-include` template where the reference is assembled from tokens. There, only Go logic operating on the actual plan-time value can pull it apart. A literal, hardcoded reference should never go through this function.
+  * 
+  * The returned object always has the same seven attributes; the ones the reference's service has no notion of, and the segments it omits, are `null`:
+  * 
+  * | Attribute | `ssm` / `ssm-secure` | `secretsmanager` |
+  * |---|---|---|
+  * | `service` | `"ssm"` / `"ssm-secure"` | `"secretsmanager"` |
+  * | `name` | the parameter name | the secret id (a name, or a full ARN) |
+  * | `version` | the numeric version segment, as a string | `null` |
+  * | `secret_string` | `null` | `"SecretString"`, or `null` when the segment is omitted or empty |
+  * | `json_key` | `null` | the `json-key` segment |
+  * | `version_stage` | `null` | the `version-stage` segment |
+  * | `version_id` | `null` | the `version-id` segment |
+  * 
+  * The argument must be **exactly one** whole reference. A string with text around the reference, or with more than one reference in it, is an error: splitting such a string and rebuilding it with interpolation is the synthesis backend's job, one data source per distinct reference.
+  * 
+  * A `secret-id` that is a full ARN is handled: its seven colon-separated parts are consumed as the id, and only what follows is read as positional segments.
+  * 
+  * ```terraform
+  * # The reference text is only known at plan time.
+  * locals {
+  *   ref = provider::cfncompat::parse_dynamic_reference(var.image_reference)
+  * }
+  * 
+  * data "cfncompat_ssm_parameter_value" "ami" {
+  *   name    = local.ref.name
+  *   version = local.ref.version == null ? null : tonumber(local.ref.version)
+  * }
+  * ```
+  * @param {string} reference - A single CloudFormation dynamic reference, e.g. `{{resolve:ssm:/my/param:3}}`. The whole string must be the reference.
+  * @returns {object}
+  */
+  public parseDynamicReference(reference: string): cdktn.IResolvable {
+    return cdktn.TerraformProviderFunction.invoke(this.providerLocalName, "parse_dynamic_reference", [reference]);
   }
 
   /**
