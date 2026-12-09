@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: MPL-2.0
  */
 
-// https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs/data-sources/pseudo_parameters
+// https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs/data-sources/pseudo_parameters
 // generated from terraform resource schema
 
 import { Construct } from 'constructs';
@@ -15,7 +15,7 @@ export interface DataCfncompatPseudoParametersConfig extends cdktn.TerraformMeta
   /**
   * CloudFormation's [`AWS::NotificationARNs`](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/pseudo-parameter-reference.html), echoed back unchanged; defaults to `[]` when not set. There is no CloudFormation stack to send notifications for, so the synthesis backend (e.g. CDK Terrain, passing `StackProps.notificationArns`) supplies the list it would have passed to `CreateStack`.
   *
-  * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs/data-sources/pseudo_parameters#notification_arns DataCfncompatPseudoParameters#notification_arns}
+  * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs/data-sources/pseudo_parameters#notification_arns DataCfncompatPseudoParameters#notification_arns}
   */
   readonly notificationArns?: string[];
   /**
@@ -23,13 +23,13 @@ export interface DataCfncompatPseudoParametersConfig extends cdktn.TerraformMeta
   * 
   * It is also the only input `stack_id` is derived from: leaving it null makes `stack_id` null, and a `cfncompat_custom_resource.stack_id` fed from a null value falls back to that resource's shared `"cfncompat/no-stack-id"` default -- which every stack in the workspace shares. Set `stack_name` whenever a custom-resource handler keys on `StackId`.
   *
-  * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs/data-sources/pseudo_parameters#stack_name DataCfncompatPseudoParameters#stack_name}
+  * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs/data-sources/pseudo_parameters#stack_name DataCfncompatPseudoParameters#stack_name}
   */
   readonly stackName?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs/data-sources/pseudo_parameters cfncompat_pseudo_parameters}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs/data-sources/pseudo_parameters cfncompat_pseudo_parameters}
 */
 export class DataCfncompatPseudoParameters extends cdktn.TerraformDataSource {
 
@@ -45,7 +45,7 @@ export class DataCfncompatPseudoParameters extends cdktn.TerraformDataSource {
   * Generates CDKTN code for importing a DataCfncompatPseudoParameters resource upon running "cdktn plan <stack-name>"
   * @param scope The scope in which to define this construct
   * @param importToId The construct id used in the generated config for the DataCfncompatPseudoParameters to import
-  * @param importFromId The id of the existing DataCfncompatPseudoParameters that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs/data-sources/pseudo_parameters#import import section} in the documentation of this resource for the id to use
+  * @param importFromId The id of the existing DataCfncompatPseudoParameters that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs/data-sources/pseudo_parameters#import import section} in the documentation of this resource for the id to use
   * @param provider? Optional instance of the provider where the DataCfncompatPseudoParameters to import is found
   */
   public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -57,7 +57,7 @@ export class DataCfncompatPseudoParameters extends cdktn.TerraformDataSource {
   // ===========
 
   /**
-  * Create a new {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs/data-sources/pseudo_parameters cfncompat_pseudo_parameters} Data Source
+  * Create a new {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs/data-sources/pseudo_parameters cfncompat_pseudo_parameters} Data Source
   *
   * @param scope The scope in which to define this construct
   * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +68,7 @@ export class DataCfncompatPseudoParameters extends cdktn.TerraformDataSource {
       terraformResourceType: 'cfncompat_pseudo_parameters',
       terraformGeneratorMetadata: {
         providerName: 'cfncompat',
-        providerVersion: '0.3.0',
+        providerVersion: '0.4.0',
         providerVersionConstraint: '~> 0.1'
       },
       provider: config.provider,

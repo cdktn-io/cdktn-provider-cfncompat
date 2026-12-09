@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: MPL-2.0
  */
 
-// https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs/data-sources/availability_zones
+// https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs/data-sources/availability_zones
 // generated from terraform resource schema
 
 import { Construct } from 'constructs';
@@ -15,13 +15,13 @@ export interface DataCfncompatAvailabilityZonesConfig extends cdktn.TerraformMet
   /**
   * The region to list Availability Zones for, i.e. the `Fn::GetAZs` argument. An empty string or an unset value means the provider's own region -- exactly as [the `Fn::GetAZs` reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-getavailabilityzones.html) specifies that "specifying an empty string is equivalent to specifying `AWS::Region`". Echoed back as the region that was actually queried.
   *
-  * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs/data-sources/availability_zones#region DataCfncompatAvailabilityZones#region}
+  * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs/data-sources/availability_zones#region DataCfncompatAvailabilityZones#region}
   */
   readonly region?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs/data-sources/availability_zones cfncompat_availability_zones}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs/data-sources/availability_zones cfncompat_availability_zones}
 */
 export class DataCfncompatAvailabilityZones extends cdktn.TerraformDataSource {
 
@@ -37,7 +37,7 @@ export class DataCfncompatAvailabilityZones extends cdktn.TerraformDataSource {
   * Generates CDKTN code for importing a DataCfncompatAvailabilityZones resource upon running "cdktn plan <stack-name>"
   * @param scope The scope in which to define this construct
   * @param importToId The construct id used in the generated config for the DataCfncompatAvailabilityZones to import
-  * @param importFromId The id of the existing DataCfncompatAvailabilityZones that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs/data-sources/availability_zones#import import section} in the documentation of this resource for the id to use
+  * @param importFromId The id of the existing DataCfncompatAvailabilityZones that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs/data-sources/availability_zones#import import section} in the documentation of this resource for the id to use
   * @param provider? Optional instance of the provider where the DataCfncompatAvailabilityZones to import is found
   */
   public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -49,7 +49,7 @@ export class DataCfncompatAvailabilityZones extends cdktn.TerraformDataSource {
   // ===========
 
   /**
-  * Create a new {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs/data-sources/availability_zones cfncompat_availability_zones} Data Source
+  * Create a new {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs/data-sources/availability_zones cfncompat_availability_zones} Data Source
   *
   * @param scope The scope in which to define this construct
   * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -60,7 +60,7 @@ export class DataCfncompatAvailabilityZones extends cdktn.TerraformDataSource {
       terraformResourceType: 'cfncompat_availability_zones',
       terraformGeneratorMetadata: {
         providerName: 'cfncompat',
-        providerVersion: '0.3.0',
+        providerVersion: '0.4.0',
         providerVersionConstraint: '~> 0.1'
       },
       provider: config.provider,

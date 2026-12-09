@@ -4,7 +4,7 @@
 
 ### CfncompatProvider <a name="CfncompatProvider" id="@cdktn/provider-cfncompat.provider.CfncompatProvider"></a>
 
-Represents a {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs cfncompat}.
+Represents a {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs cfncompat}.
 
 #### Initializers <a name="Initializers" id="@cdktn/provider-cfncompat.provider.CfncompatProvider.Initializer"></a>
 
@@ -28,6 +28,7 @@ CfncompatProvider.Builder.create(Construct scope, java.lang.String id)
 //  .secretKey(java.lang.String)
 //  .sharedConfigFiles(java.util.List<java.lang.String>)
 //  .sharedCredentialsFiles(java.util.List<java.lang.String>)
+//  .signalBucket(java.lang.String)
 //  .skipMetadataApiCheck(java.lang.Boolean|IResolvable)
 //  .token(java.lang.String)
     .build();
@@ -53,6 +54,7 @@ CfncompatProvider.Builder.create(Construct scope, java.lang.String id)
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.Initializer.parameter.secretKey">secretKey</a></code> | <code>java.lang.String</code> | The AWS secret key. |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.Initializer.parameter.sharedConfigFiles">sharedConfigFiles</a></code> | <code>java.util.List<java.lang.String></code> | Paths to shared config files. If not set, defaults to `~/.aws/config`. |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.Initializer.parameter.sharedCredentialsFiles">sharedCredentialsFiles</a></code> | <code>java.util.List<java.lang.String></code> | Paths to shared credentials files. If not set, defaults to `~/.aws/credentials`. |
+| <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.Initializer.parameter.signalBucket">signalBucket</a></code> | <code>java.lang.String</code> | Default S3 bucket for cfncompat_wait_condition_handle signals when a handle does not set its own `bucket`. |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.Initializer.parameter.skipMetadataApiCheck">skipMetadataApiCheck</a></code> | <code>java.lang.Boolean\|io.cdktn.cdktn.IResolvable</code> | Skip the AWS EC2 Instance Metadata API check. |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.Initializer.parameter.token">token</a></code> | <code>java.lang.String</code> | Session token for temporary credentials, typically provided after identity federation or MFA login. |
 
@@ -84,7 +86,7 @@ The AWS access key.
 
 Can also be sourced from the `AWS_ACCESS_KEY_ID` environment variable, or via a shared credentials file if `profile` is specified.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#access_key CfncompatProvider#access_key}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#access_key CfncompatProvider#access_key}
 
 ---
 
@@ -94,7 +96,7 @@ Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn
 
 Alias name.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#alias CfncompatProvider#alias}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#alias CfncompatProvider#alias}
 
 ---
 
@@ -104,7 +106,7 @@ Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn
 
 Configuration for assuming an IAM role prior to making AWS API calls.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#assume_role CfncompatProvider#assume_role}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#assume_role CfncompatProvider#assume_role}
 
 ---
 
@@ -114,7 +116,7 @@ Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn
 
 Configuration for assuming an IAM role using a web identity token.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#assume_role_with_web_identity CfncompatProvider#assume_role_with_web_identity}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#assume_role_with_web_identity CfncompatProvider#assume_role_with_web_identity}
 
 ---
 
@@ -124,7 +126,7 @@ Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn
 
 Default S3 bucket used for cfncompat_custom_resource response transport (the pre-signed PUT URL the custom resource handler writes its response to) when a cfncompat_custom_resource does not set its own `response_bucket`.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#custom_resource_bucket CfncompatProvider#custom_resource_bucket}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#custom_resource_bucket CfncompatProvider#custom_resource_bucket}
 
 ---
 
@@ -134,9 +136,9 @@ Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn
 
 Service endpoint URL overrides, primarily for testing against LocalStack.
 
-Only used by cfncompat_custom_resource and the cfncompat data sources; the provider-defined functions make no AWS API calls.
+Only used by the cfncompat resources and data sources; the provider-defined functions make no AWS API calls.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#endpoints CfncompatProvider#endpoints}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#endpoints CfncompatProvider#endpoints}
 
 ---
 
@@ -148,7 +150,7 @@ URL of a proxy to use for HTTP requests when accessing the AWS API.
 
 Can also be set using the `HTTP_PROXY`/`http_proxy` environment variables.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#http_proxy CfncompatProvider#http_proxy}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#http_proxy CfncompatProvider#http_proxy}
 
 ---
 
@@ -160,7 +162,7 @@ URL of a proxy to use for HTTPS requests when accessing the AWS API.
 
 Can also be set using the `HTTPS_PROXY`/`https_proxy` environment variables.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#https_proxy CfncompatProvider#https_proxy}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#https_proxy CfncompatProvider#https_proxy}
 
 ---
 
@@ -170,7 +172,7 @@ Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn
 
 Explicitly allow the provider to perform "insecure" SSL requests. Defaults to `false`.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#insecure CfncompatProvider#insecure}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#insecure CfncompatProvider#insecure}
 
 ---
 
@@ -180,7 +182,7 @@ Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn
 
 The maximum number of times an AWS API request is retried on failure. If not set, defaults to 25.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#max_retries CfncompatProvider#max_retries}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#max_retries CfncompatProvider#max_retries}
 
 ---
 
@@ -192,7 +194,7 @@ Comma-separated list of hosts that should not use HTTP or HTTPS proxies.
 
 Can also be set using the `NO_PROXY`/`no_proxy` environment variables.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#no_proxy CfncompatProvider#no_proxy}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#no_proxy CfncompatProvider#no_proxy}
 
 ---
 
@@ -202,7 +204,7 @@ Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn
 
 The AWS profile name as set in the shared credentials/config files.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#profile CfncompatProvider#profile}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#profile CfncompatProvider#profile}
 
 ---
 
@@ -214,7 +216,7 @@ The AWS region used by cfncompat_custom_resource API calls, and reported as Clou
 
 Can also be sourced from the `AWS_REGION`/`AWS_DEFAULT_REGION` environment variables, a shared config file, or the EC2 Instance Metadata Service.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#region CfncompatProvider#region}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#region CfncompatProvider#region}
 
 ---
 
@@ -226,7 +228,7 @@ The AWS secret key.
 
 Can also be sourced from the `AWS_SECRET_ACCESS_KEY` environment variable, or via a shared credentials file if `profile` is specified.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#secret_key CfncompatProvider#secret_key}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#secret_key CfncompatProvider#secret_key}
 
 ---
 
@@ -236,7 +238,7 @@ Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn
 
 Paths to shared config files. If not set, defaults to `~/.aws/config`.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#shared_config_files CfncompatProvider#shared_config_files}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#shared_config_files CfncompatProvider#shared_config_files}
 
 ---
 
@@ -246,7 +248,19 @@ Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn
 
 Paths to shared credentials files. If not set, defaults to `~/.aws/credentials`.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#shared_credentials_files CfncompatProvider#shared_credentials_files}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#shared_credentials_files CfncompatProvider#shared_credentials_files}
+
+---
+
+##### `signalBucket`<sup>Optional</sup> <a name="signalBucket" id="@cdktn/provider-cfncompat.provider.CfncompatProvider.Initializer.parameter.signalBucket"></a>
+
+- *Type:* java.lang.String
+
+Default S3 bucket for cfncompat_wait_condition_handle signals when a handle does not set its own `bucket`.
+
+Versioning must be Enabled. Keep it separate from `custom_resource_bucket`.
+
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#signal_bucket CfncompatProvider#signal_bucket}
 
 ---
 
@@ -258,7 +272,7 @@ Skip the AWS EC2 Instance Metadata API check.
 
 Useful when running somewhere without a metadata API endpoint (setting to `true` prevents authenticating via IMDS).
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#skip_metadata_api_check CfncompatProvider#skip_metadata_api_check}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#skip_metadata_api_check CfncompatProvider#skip_metadata_api_check}
 
 ---
 
@@ -270,7 +284,7 @@ Session token for temporary credentials, typically provided after identity feder
 
 Can also be sourced from the `AWS_SESSION_TOKEN` environment variable.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#token CfncompatProvider#token}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#token CfncompatProvider#token}
 
 ---
 
@@ -302,6 +316,7 @@ Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.resetSecretKey">resetSecretKey</a></code> | *No description.* |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.resetSharedConfigFiles">resetSharedConfigFiles</a></code> | *No description.* |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.resetSharedCredentialsFiles">resetSharedCredentialsFiles</a></code> | *No description.* |
+| <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.resetSignalBucket">resetSignalBucket</a></code> | *No description.* |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.resetSkipMetadataApiCheck">resetSkipMetadataApiCheck</a></code> | *No description.* |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.resetToken">resetToken</a></code> | *No description.* |
 
@@ -494,6 +509,12 @@ public void resetSharedConfigFiles()
 public void resetSharedCredentialsFiles()
 ```
 
+##### `resetSignalBucket` <a name="resetSignalBucket" id="@cdktn/provider-cfncompat.provider.CfncompatProvider.resetSignalBucket"></a>
+
+```java
+public void resetSignalBucket()
+```
+
 ##### `resetSkipMetadataApiCheck` <a name="resetSkipMetadataApiCheck" id="@cdktn/provider-cfncompat.provider.CfncompatProvider.resetSkipMetadataApiCheck"></a>
 
 ```java
@@ -609,7 +630,7 @@ The construct id used in the generated config for the CfncompatProvider to impor
 
 The id of the existing CfncompatProvider that should be imported.
 
-Refer to the {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#import import section} in the documentation of this resource for the id to use
+Refer to the {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#import import section} in the documentation of this resource for the id to use
 
 ---
 
@@ -651,6 +672,7 @@ Refer to the {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.property.secretKeyInput">secretKeyInput</a></code> | <code>java.lang.String</code> | *No description.* |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.property.sharedConfigFilesInput">sharedConfigFilesInput</a></code> | <code>java.util.List<java.lang.String></code> | *No description.* |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.property.sharedCredentialsFilesInput">sharedCredentialsFilesInput</a></code> | <code>java.util.List<java.lang.String></code> | *No description.* |
+| <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.property.signalBucketInput">signalBucketInput</a></code> | <code>java.lang.String</code> | *No description.* |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.property.skipMetadataApiCheckInput">skipMetadataApiCheckInput</a></code> | <code>java.lang.Boolean\|io.cdktn.cdktn.IResolvable</code> | *No description.* |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.property.tokenInput">tokenInput</a></code> | <code>java.lang.String</code> | *No description.* |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.property.accessKey">accessKey</a></code> | <code>java.lang.String</code> | *No description.* |
@@ -668,6 +690,7 @@ Refer to the {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.property.secretKey">secretKey</a></code> | <code>java.lang.String</code> | *No description.* |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.property.sharedConfigFiles">sharedConfigFiles</a></code> | <code>java.util.List<java.lang.String></code> | *No description.* |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.property.sharedCredentialsFiles">sharedCredentialsFiles</a></code> | <code>java.util.List<java.lang.String></code> | *No description.* |
+| <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.property.signalBucket">signalBucket</a></code> | <code>java.lang.String</code> | *No description.* |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.property.skipMetadataApiCheck">skipMetadataApiCheck</a></code> | <code>java.lang.Boolean\|io.cdktn.cdktn.IResolvable</code> | *No description.* |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProvider.property.token">token</a></code> | <code>java.lang.String</code> | *No description.* |
 
@@ -937,6 +960,16 @@ public java.util.List<java.lang.String> getSharedCredentialsFilesInput();
 
 ---
 
+##### `signalBucketInput`<sup>Optional</sup> <a name="signalBucketInput" id="@cdktn/provider-cfncompat.provider.CfncompatProvider.property.signalBucketInput"></a>
+
+```java
+public java.lang.String getSignalBucketInput();
+```
+
+- *Type:* java.lang.String
+
+---
+
 ##### `skipMetadataApiCheckInput`<sup>Optional</sup> <a name="skipMetadataApiCheckInput" id="@cdktn/provider-cfncompat.provider.CfncompatProvider.property.skipMetadataApiCheckInput"></a>
 
 ```java
@@ -1107,6 +1140,16 @@ public java.util.List<java.lang.String> getSharedCredentialsFiles();
 
 ---
 
+##### `signalBucket`<sup>Optional</sup> <a name="signalBucket" id="@cdktn/provider-cfncompat.provider.CfncompatProvider.property.signalBucket"></a>
+
+```java
+public java.lang.String getSignalBucket();
+```
+
+- *Type:* java.lang.String
+
+---
+
 ##### `skipMetadataApiCheck`<sup>Optional</sup> <a name="skipMetadataApiCheck" id="@cdktn/provider-cfncompat.provider.CfncompatProvider.property.skipMetadataApiCheck"></a>
 
 ```java
@@ -1193,7 +1236,7 @@ public java.lang.String getRoleArn();
 
 ARN of the IAM role to assume.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#role_arn CfncompatProvider#role_arn}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#role_arn CfncompatProvider#role_arn}
 
 ---
 
@@ -1207,7 +1250,7 @@ public java.lang.String getDuration();
 
 The duration of the role session, e.g. "1h". Parsed with Go's time.ParseDuration (valid units: ns, us, ms, s, m, h).
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#duration CfncompatProvider#duration}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#duration CfncompatProvider#duration}
 
 ---
 
@@ -1221,7 +1264,7 @@ public java.lang.String getExternalId();
 
 External identifier to use when assuming the role.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#external_id CfncompatProvider#external_id}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#external_id CfncompatProvider#external_id}
 
 ---
 
@@ -1235,7 +1278,7 @@ public java.lang.String getPolicy();
 
 IAM policy in JSON format used as a session policy.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#policy CfncompatProvider#policy}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#policy CfncompatProvider#policy}
 
 ---
 
@@ -1249,7 +1292,7 @@ public java.util.List<java.lang.String> getPolicyArns();
 
 ARNs of IAM policies used as managed session policies.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#policy_arns CfncompatProvider#policy_arns}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#policy_arns CfncompatProvider#policy_arns}
 
 ---
 
@@ -1263,7 +1306,7 @@ public java.lang.String getSessionName();
 
 Session name to use when assuming the role.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#session_name CfncompatProvider#session_name}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#session_name CfncompatProvider#session_name}
 
 ---
 
@@ -1277,7 +1320,7 @@ public java.lang.String getSourceIdentity();
 
 Source identity to use when assuming the role.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#source_identity CfncompatProvider#source_identity}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#source_identity CfncompatProvider#source_identity}
 
 ---
 
@@ -1291,7 +1334,7 @@ public java.util.Map<java.lang.String, java.lang.String> getTags();
 
 Map of assume role session tags.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#tags CfncompatProvider#tags}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#tags CfncompatProvider#tags}
 
 ---
 
@@ -1305,7 +1348,7 @@ public java.util.List<java.lang.String> getTransitiveTagKeys();
 
 Set of assume role session tag keys to pass to any subsequent sessions.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#transitive_tag_keys CfncompatProvider#transitive_tag_keys}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#transitive_tag_keys CfncompatProvider#transitive_tag_keys}
 
 ---
 
@@ -1351,7 +1394,7 @@ public java.lang.String getRoleArn();
 
 ARN of the IAM role to assume.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#role_arn CfncompatProvider#role_arn}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#role_arn CfncompatProvider#role_arn}
 
 ---
 
@@ -1365,7 +1408,7 @@ public java.lang.String getDuration();
 
 The duration of the role session, e.g. "1h". Parsed with Go's time.ParseDuration (valid units: ns, us, ms, s, m, h).
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#duration CfncompatProvider#duration}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#duration CfncompatProvider#duration}
 
 ---
 
@@ -1379,7 +1422,7 @@ public java.lang.String getPolicy();
 
 IAM policy in JSON format used as a session policy.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#policy CfncompatProvider#policy}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#policy CfncompatProvider#policy}
 
 ---
 
@@ -1393,7 +1436,7 @@ public java.util.List<java.lang.String> getPolicyArns();
 
 ARNs of IAM policies used as managed session policies.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#policy_arns CfncompatProvider#policy_arns}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#policy_arns CfncompatProvider#policy_arns}
 
 ---
 
@@ -1407,7 +1450,7 @@ public java.lang.String getSessionName();
 
 Session name to use when assuming the role.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#session_name CfncompatProvider#session_name}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#session_name CfncompatProvider#session_name}
 
 ---
 
@@ -1421,7 +1464,7 @@ public java.lang.String getWebIdentityToken();
 
 Value of a web identity token from an OIDC/OAuth provider. One of `web_identity_token` or `web_identity_token_file` is required.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#web_identity_token CfncompatProvider#web_identity_token}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#web_identity_token CfncompatProvider#web_identity_token}
 
 ---
 
@@ -1435,7 +1478,7 @@ public java.lang.String getWebIdentityTokenFile();
 
 File containing a web identity token from an OIDC/OAuth provider. One of `web_identity_token_file` or `web_identity_token` is required.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#web_identity_token_file CfncompatProvider#web_identity_token_file}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#web_identity_token_file CfncompatProvider#web_identity_token_file}
 
 ---
 
@@ -1463,6 +1506,7 @@ CfncompatProviderConfig.builder()
 //  .secretKey(java.lang.String)
 //  .sharedConfigFiles(java.util.List<java.lang.String>)
 //  .sharedCredentialsFiles(java.util.List<java.lang.String>)
+//  .signalBucket(java.lang.String)
 //  .skipMetadataApiCheck(java.lang.Boolean|IResolvable)
 //  .token(java.lang.String)
     .build();
@@ -1488,6 +1532,7 @@ CfncompatProviderConfig.builder()
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderConfig.property.secretKey">secretKey</a></code> | <code>java.lang.String</code> | The AWS secret key. |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderConfig.property.sharedConfigFiles">sharedConfigFiles</a></code> | <code>java.util.List<java.lang.String></code> | Paths to shared config files. If not set, defaults to `~/.aws/config`. |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderConfig.property.sharedCredentialsFiles">sharedCredentialsFiles</a></code> | <code>java.util.List<java.lang.String></code> | Paths to shared credentials files. If not set, defaults to `~/.aws/credentials`. |
+| <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderConfig.property.signalBucket">signalBucket</a></code> | <code>java.lang.String</code> | Default S3 bucket for cfncompat_wait_condition_handle signals when a handle does not set its own `bucket`. |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderConfig.property.skipMetadataApiCheck">skipMetadataApiCheck</a></code> | <code>java.lang.Boolean\|io.cdktn.cdktn.IResolvable</code> | Skip the AWS EC2 Instance Metadata API check. |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderConfig.property.token">token</a></code> | <code>java.lang.String</code> | Session token for temporary credentials, typically provided after identity federation or MFA login. |
 
@@ -1505,7 +1550,7 @@ The AWS access key.
 
 Can also be sourced from the `AWS_ACCESS_KEY_ID` environment variable, or via a shared credentials file if `profile` is specified.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#access_key CfncompatProvider#access_key}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#access_key CfncompatProvider#access_key}
 
 ---
 
@@ -1519,7 +1564,7 @@ public java.lang.String getAlias();
 
 Alias name.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#alias CfncompatProvider#alias}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#alias CfncompatProvider#alias}
 
 ---
 
@@ -1533,7 +1578,7 @@ public CfncompatProviderAssumeRole getAssumeRole();
 
 Configuration for assuming an IAM role prior to making AWS API calls.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#assume_role CfncompatProvider#assume_role}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#assume_role CfncompatProvider#assume_role}
 
 ---
 
@@ -1547,7 +1592,7 @@ public CfncompatProviderAssumeRoleWithWebIdentity getAssumeRoleWithWebIdentity()
 
 Configuration for assuming an IAM role using a web identity token.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#assume_role_with_web_identity CfncompatProvider#assume_role_with_web_identity}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#assume_role_with_web_identity CfncompatProvider#assume_role_with_web_identity}
 
 ---
 
@@ -1561,7 +1606,7 @@ public java.lang.String getCustomResourceBucket();
 
 Default S3 bucket used for cfncompat_custom_resource response transport (the pre-signed PUT URL the custom resource handler writes its response to) when a cfncompat_custom_resource does not set its own `response_bucket`.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#custom_resource_bucket CfncompatProvider#custom_resource_bucket}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#custom_resource_bucket CfncompatProvider#custom_resource_bucket}
 
 ---
 
@@ -1575,9 +1620,9 @@ public CfncompatProviderEndpoints getEndpoints();
 
 Service endpoint URL overrides, primarily for testing against LocalStack.
 
-Only used by cfncompat_custom_resource and the cfncompat data sources; the provider-defined functions make no AWS API calls.
+Only used by the cfncompat resources and data sources; the provider-defined functions make no AWS API calls.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#endpoints CfncompatProvider#endpoints}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#endpoints CfncompatProvider#endpoints}
 
 ---
 
@@ -1593,7 +1638,7 @@ URL of a proxy to use for HTTP requests when accessing the AWS API.
 
 Can also be set using the `HTTP_PROXY`/`http_proxy` environment variables.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#http_proxy CfncompatProvider#http_proxy}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#http_proxy CfncompatProvider#http_proxy}
 
 ---
 
@@ -1609,7 +1654,7 @@ URL of a proxy to use for HTTPS requests when accessing the AWS API.
 
 Can also be set using the `HTTPS_PROXY`/`https_proxy` environment variables.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#https_proxy CfncompatProvider#https_proxy}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#https_proxy CfncompatProvider#https_proxy}
 
 ---
 
@@ -1623,7 +1668,7 @@ public java.lang.Boolean|IResolvable getInsecure();
 
 Explicitly allow the provider to perform "insecure" SSL requests. Defaults to `false`.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#insecure CfncompatProvider#insecure}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#insecure CfncompatProvider#insecure}
 
 ---
 
@@ -1637,7 +1682,7 @@ public java.lang.Number getMaxRetries();
 
 The maximum number of times an AWS API request is retried on failure. If not set, defaults to 25.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#max_retries CfncompatProvider#max_retries}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#max_retries CfncompatProvider#max_retries}
 
 ---
 
@@ -1653,7 +1698,7 @@ Comma-separated list of hosts that should not use HTTP or HTTPS proxies.
 
 Can also be set using the `NO_PROXY`/`no_proxy` environment variables.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#no_proxy CfncompatProvider#no_proxy}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#no_proxy CfncompatProvider#no_proxy}
 
 ---
 
@@ -1667,7 +1712,7 @@ public java.lang.String getProfile();
 
 The AWS profile name as set in the shared credentials/config files.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#profile CfncompatProvider#profile}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#profile CfncompatProvider#profile}
 
 ---
 
@@ -1683,7 +1728,7 @@ The AWS region used by cfncompat_custom_resource API calls, and reported as Clou
 
 Can also be sourced from the `AWS_REGION`/`AWS_DEFAULT_REGION` environment variables, a shared config file, or the EC2 Instance Metadata Service.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#region CfncompatProvider#region}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#region CfncompatProvider#region}
 
 ---
 
@@ -1699,7 +1744,7 @@ The AWS secret key.
 
 Can also be sourced from the `AWS_SECRET_ACCESS_KEY` environment variable, or via a shared credentials file if `profile` is specified.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#secret_key CfncompatProvider#secret_key}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#secret_key CfncompatProvider#secret_key}
 
 ---
 
@@ -1713,7 +1758,7 @@ public java.util.List<java.lang.String> getSharedConfigFiles();
 
 Paths to shared config files. If not set, defaults to `~/.aws/config`.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#shared_config_files CfncompatProvider#shared_config_files}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#shared_config_files CfncompatProvider#shared_config_files}
 
 ---
 
@@ -1727,7 +1772,23 @@ public java.util.List<java.lang.String> getSharedCredentialsFiles();
 
 Paths to shared credentials files. If not set, defaults to `~/.aws/credentials`.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#shared_credentials_files CfncompatProvider#shared_credentials_files}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#shared_credentials_files CfncompatProvider#shared_credentials_files}
+
+---
+
+##### `signalBucket`<sup>Optional</sup> <a name="signalBucket" id="@cdktn/provider-cfncompat.provider.CfncompatProviderConfig.property.signalBucket"></a>
+
+```java
+public java.lang.String getSignalBucket();
+```
+
+- *Type:* java.lang.String
+
+Default S3 bucket for cfncompat_wait_condition_handle signals when a handle does not set its own `bucket`.
+
+Versioning must be Enabled. Keep it separate from `custom_resource_bucket`.
+
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#signal_bucket CfncompatProvider#signal_bucket}
 
 ---
 
@@ -1743,7 +1804,7 @@ Skip the AWS EC2 Instance Metadata API check.
 
 Useful when running somewhere without a metadata API endpoint (setting to `true` prevents authenticating via IMDS).
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#skip_metadata_api_check CfncompatProvider#skip_metadata_api_check}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#skip_metadata_api_check CfncompatProvider#skip_metadata_api_check}
 
 ---
 
@@ -1759,7 +1820,7 @@ Session token for temporary credentials, typically provided after identity feder
 
 Can also be sourced from the `AWS_SESSION_TOKEN` environment variable.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#token CfncompatProvider#token}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#token CfncompatProvider#token}
 
 ---
 
@@ -1771,10 +1832,14 @@ Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn
 import io.cdktn.providers.cfncompat.provider.CfncompatProviderEndpoints;
 
 CfncompatProviderEndpoints.builder()
+//  .autoscaling(java.lang.String)
 //  .ec2(java.lang.String)
 //  .lambda(java.lang.String)
+//  .route53(java.lang.String)
 //  .s3(java.lang.String)
+//  .secretsmanager(java.lang.String)
 //  .sns(java.lang.String)
+//  .ssm(java.lang.String)
 //  .sts(java.lang.String)
     .build();
 ```
@@ -1783,11 +1848,29 @@ CfncompatProviderEndpoints.builder()
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderEndpoints.property.ec2">ec2</a></code> | <code>java.lang.String</code> | Override the default EC2 service endpoint URL, used by the cfncompat_availability_zones data source. |
+| <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderEndpoints.property.autoscaling">autoscaling</a></code> | <code>java.lang.String</code> | Override the default EC2 Auto Scaling service endpoint URL, used by the cfncompat_autoscaling_update_policy resource (which also uses the ec2 override to resolve launch template versions). |
+| <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderEndpoints.property.ec2">ec2</a></code> | <code>java.lang.String</code> | Override the default EC2 service endpoint URL, used by the cfncompat_availability_zones data source and by cfncompat_wait_condition to read an EC2 instance target's launch time. |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderEndpoints.property.lambda">lambda</a></code> | <code>java.lang.String</code> | Override the default Lambda service endpoint URL. |
-| <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderEndpoints.property.s3">s3</a></code> | <code>java.lang.String</code> | Override the default S3 service endpoint URL. |
+| <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderEndpoints.property.route53">route53</a></code> | <code>java.lang.String</code> | Override the default Route 53 service endpoint URL, used only by the AWS::Route53::HostedZone::Id existence check of the SSM parameter data sources. |
+| <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderEndpoints.property.s3">s3</a></code> | <code>java.lang.String</code> | Override the default S3 service endpoint URL, used by cfncompat_custom_resource and the wait-condition resources (path-style addressing is used with an override). |
+| <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderEndpoints.property.secretsmanager">secretsmanager</a></code> | <code>java.lang.String</code> | Override the default Secrets Manager service endpoint URL, used by the cfncompat_secretsmanager_secret_value data source. |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderEndpoints.property.sns">sns</a></code> | <code>java.lang.String</code> | Override the default SNS service endpoint URL. |
+| <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderEndpoints.property.ssm">ssm</a></code> | <code>java.lang.String</code> | Override the default Systems Manager (SSM) service endpoint URL, used by the cfncompat_ssm_parameter_value, cfncompat_ssm_parameter_list_value and cfncompat_ssm_secure_parameter_value data sources. |
 | <code><a href="#@cdktn/provider-cfncompat.provider.CfncompatProviderEndpoints.property.sts">sts</a></code> | <code>java.lang.String</code> | Override the default STS service endpoint URL. |
+
+---
+
+##### `autoscaling`<sup>Optional</sup> <a name="autoscaling" id="@cdktn/provider-cfncompat.provider.CfncompatProviderEndpoints.property.autoscaling"></a>
+
+```java
+public java.lang.String getAutoscaling();
+```
+
+- *Type:* java.lang.String
+
+Override the default EC2 Auto Scaling service endpoint URL, used by the cfncompat_autoscaling_update_policy resource (which also uses the ec2 override to resolve launch template versions).
+
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#autoscaling CfncompatProvider#autoscaling}
 
 ---
 
@@ -1799,11 +1882,11 @@ public java.lang.String getEc2();
 
 - *Type:* java.lang.String
 
-Override the default EC2 service endpoint URL, used by the cfncompat_availability_zones data source.
+Override the default EC2 service endpoint URL, used by the cfncompat_availability_zones data source and by cfncompat_wait_condition to read an EC2 instance target's launch time.
 
 The override applies to every region, including one named by an explicit `region` argument on cfncompat_availability_zones -- the request is still signed for that region, but always sent to this endpoint.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#ec2 CfncompatProvider#ec2}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#ec2 CfncompatProvider#ec2}
 
 ---
 
@@ -1817,7 +1900,21 @@ public java.lang.String getLambda();
 
 Override the default Lambda service endpoint URL.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#lambda CfncompatProvider#lambda}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#lambda CfncompatProvider#lambda}
+
+---
+
+##### `route53`<sup>Optional</sup> <a name="route53" id="@cdktn/provider-cfncompat.provider.CfncompatProviderEndpoints.property.route53"></a>
+
+```java
+public java.lang.String getRoute53();
+```
+
+- *Type:* java.lang.String
+
+Override the default Route 53 service endpoint URL, used only by the AWS::Route53::HostedZone::Id existence check of the SSM parameter data sources.
+
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#route53 CfncompatProvider#route53}
 
 ---
 
@@ -1829,9 +1926,23 @@ public java.lang.String getS3();
 
 - *Type:* java.lang.String
 
-Override the default S3 service endpoint URL.
+Override the default S3 service endpoint URL, used by cfncompat_custom_resource and the wait-condition resources (path-style addressing is used with an override).
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#s3 CfncompatProvider#s3}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#s3 CfncompatProvider#s3}
+
+---
+
+##### `secretsmanager`<sup>Optional</sup> <a name="secretsmanager" id="@cdktn/provider-cfncompat.provider.CfncompatProviderEndpoints.property.secretsmanager"></a>
+
+```java
+public java.lang.String getSecretsmanager();
+```
+
+- *Type:* java.lang.String
+
+Override the default Secrets Manager service endpoint URL, used by the cfncompat_secretsmanager_secret_value data source.
+
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#secretsmanager CfncompatProvider#secretsmanager}
 
 ---
 
@@ -1845,7 +1956,21 @@ public java.lang.String getSns();
 
 Override the default SNS service endpoint URL.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#sns CfncompatProvider#sns}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#sns CfncompatProvider#sns}
+
+---
+
+##### `ssm`<sup>Optional</sup> <a name="ssm" id="@cdktn/provider-cfncompat.provider.CfncompatProviderEndpoints.property.ssm"></a>
+
+```java
+public java.lang.String getSsm();
+```
+
+- *Type:* java.lang.String
+
+Override the default Systems Manager (SSM) service endpoint URL, used by the cfncompat_ssm_parameter_value, cfncompat_ssm_parameter_list_value and cfncompat_ssm_secure_parameter_value data sources.
+
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#ssm CfncompatProvider#ssm}
 
 ---
 
@@ -1859,7 +1984,7 @@ public java.lang.String getSts();
 
 Override the default STS service endpoint URL.
 
-Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.3.0/docs#sts CfncompatProvider#sts}
+Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/cfncompat/0.4.0/docs#sts CfncompatProvider#sts}
 
 ---
 

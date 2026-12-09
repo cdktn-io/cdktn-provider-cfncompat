@@ -47,8 +47,10 @@ defaults to the registry short name. Override when the provider is declared unde
 | <code><a href="#@cdktn/provider-cfncompat.providerFunctions.CfncompatProviderFunctions.conditionNot">conditionNot</a></code> | Returns `true` for a `condition` that evaluates to `false`, or `false` for a `condition` that evaluates to `true`. |
 | <code><a href="#@cdktn/provider-cfncompat.providerFunctions.CfncompatProviderFunctions.conditionOr">conditionOr</a></code> | Returns `true` if any one of the specified `conditions` evaluates to `true`, or returns `false` if all the conditions evaluate to `false`. |
 | <code><a href="#@cdktn/provider-cfncompat.providerFunctions.CfncompatProviderFunctions.findInMap">findInMap</a></code> | Returns the value corresponding to `top_level_key` and `second_level_key` in the two-level `mapping`. |
+| <code><a href="#@cdktn/provider-cfncompat.providerFunctions.CfncompatProviderFunctions.isDynamicReference">isDynamicReference</a></code> | Returns `true` when the argument is **exactly one** well-formed [`{{resolve:...}}`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html) CloudFormation dynamic reference, and `false` otherwise -- including for a string that merely contains one, or contains several. |
 | <code><a href="#@cdktn/provider-cfncompat.providerFunctions.CfncompatProviderFunctions.join">join</a></code> | Appends a set of values into a single value, separated by the specified `delimiter`. |
 | <code><a href="#@cdktn/provider-cfncompat.providerFunctions.CfncompatProviderFunctions.lengthOf">lengthOf</a></code> | Returns the number of elements within an array. |
+| <code><a href="#@cdktn/provider-cfncompat.providerFunctions.CfncompatProviderFunctions.parseDynamicReference">parseDynamicReference</a></code> | Parses a single [`{{resolve:...}}`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html) CloudFormation dynamic reference into its parts, so they can be wired into the matching `cfncompat_ssm_parameter_value`, `cfncompat_ssm_secure_parameter_value` or `cfncompat_secretsmanager_secret_value` data source. It is purely syntactic and resolves nothing. |
 | <code><a href="#@cdktn/provider-cfncompat.providerFunctions.CfncompatProviderFunctions.select">select</a></code> | Returns a single object from a list of objects by `index`. |
 | <code><a href="#@cdktn/provider-cfncompat.providerFunctions.CfncompatProviderFunctions.split">split</a></code> | Splits `source` into a list of strings at each occurrence of `delimiter`, mirroring CloudFormation's [`Fn::Split`](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-split.html) intrinsic function. |
 | <code><a href="#@cdktn/provider-cfncompat.providerFunctions.CfncompatProviderFunctions.sub">sub</a></code> | Implements the [`Fn::Sub`](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-sub.html) intrinsic function. |
@@ -402,6 +404,31 @@ Zero or one arguments are accepted; supplying more than one is an error. If omit
 
 ---
 
+##### `isDynamicReference` <a name="isDynamicReference" id="@cdktn/provider-cfncompat.providerFunctions.CfncompatProviderFunctions.isDynamicReference"></a>
+
+```java
+public IResolvable isDynamicReference(java.lang.String reference)
+```
+
+Returns `true` when the argument is **exactly one** well-formed [`{{resolve:...}}`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html) CloudFormation dynamic reference, and `false` otherwise -- including for a string that merely contains one, or contains several.
+
+It accepts exactly what `provider::cfncompat::parse_dynamic_reference` accepts, but never fails, so a configuration that receives a plan-time string which *may or may not* be a dynamic reference can branch on it before parsing:
+
+```terraform
+locals {
+  is_ref = provider::cfncompat::is_dynamic_reference(var.image)
+  parsed = local.is_ref ? provider::cfncompat::parse_dynamic_reference(var.image) : null
+}
+```
+
+###### `reference`<sup>Required</sup> <a name="reference" id="@cdktn/provider-cfncompat.providerFunctions.CfncompatProviderFunctions.isDynamicReference.parameter.reference"></a>
+
+- *Type:* java.lang.String
+
+The string to test.
+
+---
+
 ##### `join` <a name="join" id="@cdktn/provider-cfncompat.providerFunctions.CfncompatProviderFunctions.join"></a>
 
 ```java
@@ -451,6 +478,52 @@ Matches the semantics of CloudFormation's [`Fn::Length`](https://docs.aws.amazon
 - *Type:* java.lang.Object
 
 The list, tuple, or set to count the elements of.
+
+---
+
+##### `parseDynamicReference` <a name="parseDynamicReference" id="@cdktn/provider-cfncompat.providerFunctions.CfncompatProviderFunctions.parseDynamicReference"></a>
+
+```java
+public IResolvable parseDynamicReference(java.lang.String reference)
+```
+
+Parses a single [`{{resolve:...}}`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html) CloudFormation dynamic reference into its parts, so they can be wired into the matching `cfncompat_ssm_parameter_value`, `cfncompat_ssm_secure_parameter_value` or `cfncompat_secretsmanager_secret_value` data source. It is purely syntactic and resolves nothing.
+
+**This function is for references whose text is not known at synthesis time.** A synthesis backend translating aws-cdk-lib constructs sees dynamic references as structured tokens (`SecretValue.ssmSecure(name, version)`, `valueForStringParameter(scope, name)`), already split into service and key parts, and wires those parts straight onto data source arguments -- no function involved. The function earns its place only where the string's shape cannot be known in TypeScript: a whole-string token whose value arrives at plan or apply time (a deploy-time variable, another resource's attribute, a `CfnParameter` supplied at deploy time), or an escape hatch such as `CfnResource.addPropertyOverride` or a `cfn-include` template where the reference is assembled from tokens. There, only Go logic operating on the actual plan-time value can pull it apart. A literal, hardcoded reference should never go through this function.
+
+The returned object always has the same seven attributes; the ones the reference's service has no notion of, and the segments it omits, are `null`:
+
+| Attribute | `ssm` / `ssm-secure` | `secretsmanager` |
+|---|---|---|
+| `service` | `"ssm"` / `"ssm-secure"` | `"secretsmanager"` |
+| `name` | the parameter name | the secret id (a name, or a full ARN) |
+| `version` | the numeric version segment, as a string | `null` |
+| `secret_string` | `null` | `"SecretString"`, or `null` when the segment is omitted or empty |
+| `json_key` | `null` | the `json-key` segment |
+| `version_stage` | `null` | the `version-stage` segment |
+| `version_id` | `null` | the `version-id` segment |
+
+The argument must be **exactly one** whole reference. A string with text around the reference, or with more than one reference in it, is an error: splitting such a string and rebuilding it with interpolation is the synthesis backend's job, one data source per distinct reference.
+
+A `secret-id` that is a full ARN is handled: its seven colon-separated parts are consumed as the id, and only what follows is read as positional segments.
+
+```terraform
+# The reference text is only known at plan time.
+locals {
+  ref = provider::cfncompat::parse_dynamic_reference(var.image_reference)
+}
+
+data "cfncompat_ssm_parameter_value" "ami" {
+  name    = local.ref.name
+  version = local.ref.version == null ? null : tonumber(local.ref.version)
+}
+```
+
+###### `reference`<sup>Required</sup> <a name="reference" id="@cdktn/provider-cfncompat.providerFunctions.CfncompatProviderFunctions.parseDynamicReference.parameter.reference"></a>
+
+- *Type:* java.lang.String
+
+A single CloudFormation dynamic reference, e.g. `{{resolve:ssm:/my/param:3}}`. The whole string must be the reference.
 
 ---
 
